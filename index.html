@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>پیشران | برنامه‌ریز تمرین</title>
+<meta name="theme-color" content="#2F6FED">
+<meta name="description" content="برنامه‌ریز تمرین شخصی، آفلاین و حرفه‌ای">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ SPLASH SCREEN ============ -->
+<div id="splash" class="splash">
+  <div class="splash-mark">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="30" stroke="url(#g)" stroke-width="4"/>
+      <path d="M20 32c0-3 2-5 5-5h2M44 32c0 3-2 5-5 5h-2M27 24v16M37 24v16M20 32h6M38 32h6" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#2F6FED"/><stop offset="1" stop-color="#6AA8FF"/></linearGradient></defs>
+    </svg>
+  </div>
+  <div class="splash-name">پیشران</div>
+  <div class="splash-tagline">همراه تمرین روزانه‌ی تو</div>
+  <div class="splash-loader"><span></span><span></span><span></span></div>
+</div>
+
+<!-- ============ APP ROOT ============ -->
+<div id="app" class="app hidden">
+
+  <!-- ===== PAGE: HOME ===== -->
+  <main id="page-home" class="page" data-page="home">
+    <header class="dash-header safe-top">
+      <div class="dash-header-row">
+        <div>
+          <p class="eyebrow" id="home-date"></p>
+          <h1 class="greeting" id="home-greeting">سلام</h1>
+        </div>
+        <button class="avatar-btn" id="btn-profile" aria-label="پروفایل">
+          <span id="avatar-letter">آ</span>
+        </button>
+      </div>
+      <p class="quote" id="home-quote"></p>
+    </header>
+
+    <section class="section">
+      <div id="hero-card" class="hero-card"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">دسترسی سریع</h2>
+      <div class="quick-grid" id="quick-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="row-between">
+        <h2 class="section-title">هفته‌ی جاری</h2>
+      </div>
+      <div class="week-card" id="week-card"></div>
+    </section>
+
+    <section class="section" id="latest-workout-section">
+      <h2 class="section-title">آخرین تمرین</h2>
+      <div class="latest-card" id="latest-card"></div>
+    </section>
+
+    <div class="section-spacer"></div>
+  </main>
+
+  <!-- ===== PAGE: PROGRAMS ===== -->
+  <main id="page-programs" class="page hidden" data-page="programs">
+    <header class="page-header safe-top">
+      <h1>برنامه‌ها</h1>
+      <button class="icon-btn" id="btn-search-programs" aria-label="جستجو"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.3-4.3M19 11a8 8 0 11-16 0 8 8 0 0116 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="search-bar hidden" id="programs-search-wrap">
+      <input type="text" id="programs-search" class="search-input" placeholder="جستجوی برنامه...">
+    </div>
+    <div class="list-container" id="programs-list"></div>
+    <div class="section-spacer"></div>
+  </main>
+
+  <!-- ===== PAGE: DAYS ===== -->
+  <main id="page-days" class="page hidden" data-page="days">
+    <header class="page-header safe-top">
+      <button class="icon-btn" id="btn-back-days" aria-label="بازگشت"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h1 id="days-title">روزهای تمرین</h1>
+      <span style="width:40px"></span>
+    </header>
+    <div class="list-container" id="days-list"></div>
+    <div class="section-spacer"></div>
+  </main>
+
+  <!-- ===== PAGE: EXERCISES ===== -->
+  <main id="page-exercises" class="page hidden" data-page="exercises">
+    <header class="page-header safe-top">
+      <button class="icon-btn" id="btn-back-exercises" aria-label="بازگشت"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h1 id="exercises-title">حرکات</h1>
+      <button class="icon-btn" id="btn-start-from-exercises" aria-label="شروع تمرین"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 3l16 9-16 9V3z" fill="currentColor"/></svg></button>
+    </header>
+    <div class="list-container" id="exercises-list"></div>
+    <div class="section-spacer"></div>
+  </main>
+
+  <!-- ===== PAGE: WORKOUT SESSION ===== -->
+  <main id="page-session" class="page hidden" data-page="session">
+    <header class="page-header safe-top">
+      <button class="icon-btn" id="btn-exit-session" aria-label="خروج"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <h1 id="session-title">تمرین</h1>
+      <span id="session-timer" class="session-timer">۰۰:۰۰</span>
+    </header>
+    <div class="session-progress-wrap">
+      <div class="session-progress-track"><div class="session-progress-fill" id="session-progress-fill"></div></div>
+      <span id="session-progress-label"></span>
+    </div>
+    <div class="list-container" id="session-list"></div>
+    <div class="section-spacer" style="height:100px"></div>
+  </main>
+
+  <!-- ===== PAGE: WORKOUT COMPLETE ===== -->
+  <main id="page-complete" class="page hidden" data-page="complete">
+    <div class="complete-wrap safe-top">
+      <div class="complete-badge">🎉</div>
+      <h1>تمرین با موفقیت انجام شد</h1>
+      <p class="complete-sub" id="complete-sub"></p>
+      <div class="complete-stats" id="complete-stats"></div>
+      <p class="complete-motivation" id="complete-motivation"></p>
+      <button class="btn-primary btn-block" id="btn-complete-done">بازگشت به داشبورد</button>
+    </div>
+  </main>
+
+  <!-- ===== PAGE: CALENDAR ===== -->
+  <main id="page-calendar" class="page hidden" data-page="calendar">
+    <header class="page-header safe-top">
+      <h1>تقویم</h1>
+      <span style="width:40px"></span>
+    </header>
+    <div class="calendar-card">
+      <div class="calendar-nav">
+        <button class="icon-btn" id="cal-prev" aria-label="ماه قبل"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span id="cal-month-title" class="calendar-title"></span>
+        <button class="icon-btn" id="cal-next" aria-label="ماه بعد"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="calendar-weekdays" id="cal-weekdays"></div>
+      <div class="calendar-grid" id="cal-grid"></div>
+    </div>
+    <div class="calendar-legend">
+      <span><i class="dot dot-done"></i>انجام‌شده</span>
+      <span><i class="dot dot-today"></i>امروز</span>
+      <span><i class="dot dot-rest"></i>استراحت</span>
+      <span><i class="dot dot-missed"></i>ازدست‌رفته</span>
+    </div>
+    <div class="section-spacer"></div>
+  </main>
+
+  <!-- ===== PAGE: STATISTICS ===== -->
+  <main id="page-stats" class="page hidden" data-page="stats">
+    <header class="page-header safe-top">
+      <h1>آمار</h1>
+      <span style="width:40px"></span>
+    </header>
+    <div class="segmented" id="stats-range">
+      <button class="seg-btn active" data-range="week">هفته</button>
+      <button class="seg-btn" data-range="month">ماه</button>
+      <button class="seg-btn" data-range="year">سال</button>
+    </div>
+    <div class="stat-grid" id="stat-grid"></div>
+    <section class="section">
+      <h2 class="section-title">فعالیت</h2>
+      <div class="chart-card"><canvas id="chart-activity" height="180"></canvas></div>
+    </section>
+    <section class="section">
+      <h2 class="section-title">رکورد پیوسته</h2>
+      <div class="streak-card" id="streak-card"></div>
+    </section>
+    <div class="section-spacer"></div>
+  </main>
+
+  <!-- ===== PAGE: SETTINGS ===== -->
+  <main id="page-settings" class="page hidden" data-page="settings">
+    <header class="page-header safe-top">
+      <h1>تنظیمات</h1>
+      <span style="width:40px"></span>
+    </header>
+
+    <section class="settings-group">
+      <h3 class="settings-group-title">ظاهر</h3>
+      <div class="settings-card">
+        <div class="settings-row">
+          <span>حالت تیره</span>
+          <label class="switch"><input type="checkbox" id="toggle-dark"><span class="switch-track"><span class="switch-thumb"></span></span></label>
+        </div>
+        <div class="settings-row">
+          <span>انیمیشن‌ها</span>
+          <label class="switch"><input type="checkbox" id="toggle-anim" checked><span class="switch-track"><span class="switch-thumb"></span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-group">
+      <h3 class="settings-group-title">تمرین</h3>
+      <div class="settings-card">
+        <div class="settings-row">
+          <span>نام کاربری</span>
+          <input type="text" id="setting-username" class="inline-input" placeholder="آرمان">
+        </div>
+        <div class="settings-row">
+          <span>زمان استراحت پیش‌فرض (ثانیه)</span>
+          <input type="number" id="setting-rest" class="inline-input" style="width:70px" value="60" min="0">
+        </div>
+        <div class="settings-row">
+          <span>لرزش هنگام اتمام تایمر</span>
+          <label class="switch"><input type="checkbox" id="toggle-vibrate" checked><span class="switch-track"><span class="switch-thumb"></span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-group">
+      <h3 class="settings-group-title">داده و پشتیبان‌گیری</h3>
+      <div class="settings-card">
+        <button class="settings-action" id="btn-export">
+          <span>خروجی گرفتن از داده‌ها (JSON)</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="settings-action" id="btn-import">
+          <span>بازیابی از پشتیبان</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <input type="file" id="import-file" accept=".json" class="hidden">
+        <button class="settings-action danger" id="btn-clear-data">
+          <span>پاک کردن تمام داده‌ها</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="settings-group">
+      <h3 class="settings-group-title">درباره</h3>
+      <div class="settings-card">
+        <p class="about-text">پیشران — برنامه‌ریز تمرین آفلاین. تمام داده‌های شما فقط روی همین دستگاه ذخیره می‌شود.</p>
+        <p class="about-version">نسخه ۱.۰.۰</p>
+      </div>
+    </section>
+    <div class="section-spacer"></div>
+  </main>
+
+  <!-- ===== BOTTOM NAVIGATION ===== -->
+  <nav class="bottom-nav safe-bottom" id="bottom-nav">
+    <button class="nav-item active" data-nav="home">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>خانه</span>
+    </button>
+    <button class="nav-item" data-nav="programs">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="2"/><rect x="14" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+      <span>برنامه‌ها</span>
+    </button>
+    <button class="nav-item" data-nav="calendar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>تقویم</span>
+    </button>
+    <button class="nav-item" data-nav="stats">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>آمار</span>
+    </button>
+    <button class="nav-item" data-nav="settings">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 11-4 0v-.09A1.7 1.7 0 009 19.4a1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.7 1.7 0 004.6 15a1.7 1.7 0 00-1.55-1H3a2 2 0 110-4h.09A1.7 1.7 0 004.6 9a1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06A1.7 1.7 0 009 4.6a1.7 1.7 0 001-1.55V3a2 2 0 114 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06A1.7 1.7 0 0019.4 9c.14.36.38.68.7.92H21a2 2 0 010 4h-.09c-.32.24-.56.56-.7.92z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>تنظیمات</span>
+    </button>
+  </nav>
+
+  <!-- ===== FAB ===== -->
+  <button class="fab" id="fab" aria-label="افزودن">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+
+</div>
+
+<!-- ============ BOTTOM SHEET OVERLAY ============ -->
+<div id="sheet-overlay" class="overlay hidden">
+  <div class="bottom-sheet" id="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-content" id="sheet-content"></div>
+  </div>
+</div>
+
+<!-- ============ DIALOG OVERLAY ============ -->
+<div id="dialog-overlay" class="overlay hidden">
+  <div class="dialog-box" id="dialog-box"></div>
+</div>
+
+<!-- ============ TOAST CONTAINER ============ -->
+<div id="toast-container" class="toast-container safe-bottom"></div>
+
+<!-- ============ FULLSCREEN IMAGE VIEWER ============ -->
+<div id="image-viewer" class="image-viewer hidden">
+  <button class="icon-btn image-viewer-close" id="image-viewer-close">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <img id="image-viewer-img" src="" alt="">
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
